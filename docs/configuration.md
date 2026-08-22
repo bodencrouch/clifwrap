@@ -16,6 +16,12 @@ CLIFWRAP_STATE_DIR=/path/to/state
 CLIFWRAP_BIN_DIR=/path/to/bin
 ```
 
+Agent and IDE shells often leave an inherited stdin pipe open with no writer and no EOF, which would otherwise hang stdin capture before any account attempt. The wrapper waits briefly for stdin to become readable and treats a quiet stdin as absent:
+
+```bash
+CLIFWRAP_STDIN_CAPTURE_TIMEOUT=0.1  # seconds; default 0.1
+```
+
 ## Providers
 
 Built-in metadata for `searchcli` and `scrapecli` is in `src/clifwrap/providers.toml`. Your config normally only defines accounts and local overrides.
